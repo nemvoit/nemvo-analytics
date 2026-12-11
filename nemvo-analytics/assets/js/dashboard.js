@@ -873,6 +873,8 @@
 	let overviewPromise = Promise.resolve(null);
 	let overviewGen = 0;
 	let lastKey = '';
+	// A visit to open, from a link such as #from=2026-12-11&to=2026-12-11&traffic=all&visit=42.
+	let visitToOpen = 0;
 
 	function readHash() {
 		const p = new URLSearchParams(location.hash.slice(1));
@@ -894,6 +896,19 @@
 			.filter((f) => f && DIMS[f.d] && (OPS[f.o] || !f.o) && f.v !== undefined)
 			.map((f) => ({ d: f.d, o: f.o || 'is', v: String(f.v) }))
 			.slice(0, 10);
+		const visit = p.get('visit') || '';
+		visitToOpen = /^[1-9][0-9]{0,18}$/.test(visit) ? Number(visit) : 0;
+	}
+
+	/** Opens the visit a link asked for, once: the address loses "visit", so a reload does not open it again. */
+	function openLinkedVisit() {
+		if (!visitToOpen) {
+			return;
+		}
+		const id = visitToOpen;
+		visitToOpen = 0;
+		history.replaceState(null, '', '#' + hashFor(state));
+		openSession(id);
 	}
 
 	function hashFor(s) {
@@ -1053,12 +1068,15 @@
 		window.addEventListener('popstate', () => {
 			readHash();
 			refresh();
+			openLinkedVisit();
 		});
 		window.addEventListener('hashchange', () => {
 			readHash();
 			refresh();
+			openLinkedVisit();
 		});
 		refresh();
+		openLinkedVisit();
 		pollLive();
 	}
 

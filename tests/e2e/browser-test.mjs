@@ -133,6 +133,15 @@ try {
 	await page.goBack();
 	await page.waitForFunction(() => !document.querySelector('#nva-app .is-loading'));
 
+	// A link to one visit (filter nemvo_analytics_dashboard_url) opens it once, then leaves the address.
+	const link = wp(`echo apply_filters( 'nemvo_analytics_dashboard_url', '', array( 'visit' => ${Number(visit && visit.id)}, 'day' => current_time( 'Y-m-d' ) ) );`);
+	const linkHash = link.slice(link.indexOf('#'));
+	await page.goto(`${BASE}/wp-admin/admin.php?page=nemvo-analytics${linkHash}`, { waitUntil: 'networkidle0' });
+	await page.waitForSelector('dialog[open] .nva-timeline', { timeout: 30000 });
+	const linked = await page.evaluate(() => ({ hash: location.hash, pages: document.querySelectorAll('dialog[open] .nva-timeline__item').length }));
+	ok(/visit=[1-9]/.test(linkHash) && !/visit=/.test(linked.hash) && /traffic=all/.test(linked.hash) && /from=/.test(linked.hash), `a visit link opens that visit and drops it from the address (${linkHash} -> ${linked.hash}, ${linked.pages} entries)`);
+	await page.keyboard.press('Escape');
+
 	// Automated traffic view.
 	await page.goto(`${BASE}/wp-admin/admin.php?page=nemvo-analytics#range=30d&traffic=bot`, { waitUntil: 'networkidle0' });
 	await page.waitForFunction(() => document.querySelectorAll('#nva-app canvas').length >= 3 && !document.querySelector('#nva-app .is-loading'), { timeout: 30000 });

@@ -132,6 +132,30 @@ browser ── tracker.js (inline, ~3 KB) ──► POST /wp-json/nemvo-analytic
 - **Storage:** WordPress's own database by default, in `{prefix}nemvo_analytics_sessions`, `_pageviews`, `_events` and `_meta` (up to 1.0.2 `{prefix}nemvo_*`; renamed on update in one atomic `RENAME TABLE`, only when the new tables don't exist yet). Statistics can be moved to an external MySQL/MariaDB database and back while tracking continues. `Install::DB_VERSION` drives upgrades; `dbDelta` keeps both databases' tables current.
 - **REST:** `nemvo-analytics/v1`. The public routes are `POST /e` (hits) and `POST /cap/challenge|redeem` (the Cap relay), throttled per anonymous visitor (`nemvo_analytics_rate_limit`). Reports (`/stats/*`) and admin actions (`/admin/*`) need a capability, answer 401/403 before looking at parameters and are not in the REST index. All routes also answer under `nemvo/v1`, the namespace up to 1.0.2, for pages cached before an update.
 
+## Linking to visits from other code
+
+Another plugin or a theme can tie what a visitor does (a form sent, a download, a search) to the
+visit in the dashboard, through three filters (`includes/class-visits.php`):
+
+```php
+// When it happens: the anonymous visitor reference of this request ('' when it is not tracked).
+$visitor = apply_filters( 'nemvo_analytics_current_visitor', '' );
+// Store it with the time. Later, find the visits (one query for any number of references):
+$visits = apply_filters( 'nemvo_analytics_find_visits', array(), array( 7 => array( 'visitor' => $visitor, 'time' => $time ) ) );
+// $visits[7]: id, started, pages, country, region, city, company, network, org, automated, score, url.
+// A link to the dashboard: a visit, a day or a range, traffic and filters.
+$url = apply_filters( 'nemvo_analytics_dashboard_url', '', array( 'day' => '2026-12-11', 'filters' => array( array( 'd' => 'company', 'v' => 'Example AB' ) ) ) );
+```
+
+- The reference is the visitor hash the plugin stores with each session (the salt changes daily by
+  default), never the IP address. It is empty when tracking is off, for excluded roles and
+  addresses, and for DNT/GPC signals when those are respected.
+- A visit is found when it had started by the time the reference was taken (two minutes of slack)
+  and was still going then (session timeout). It works later too, so it also finds visits the
+  queue stores with a delay; references only match within one salt period.
+- `#visit=<id>` in a dashboard address opens that visit's dialog once and is then dropped from
+  the address.
+
 ## WP-CLI
 
 ```sh
@@ -169,9 +193,10 @@ $dc wp eval-file /workspace/tests/pipeline-test.php   # collection, queue, bot s
 $dc wp eval-file /workspace/tests/network-test.php    # company/network classification and reverse DNS
 $dc wp eval-file /workspace/tests/diagnostics-test.php  # Check tracking
 $dc wp eval-file /workspace/tests/matching-test.php   # server hits matched with tracker hits
+$dc wp eval-file /workspace/tests/visits-test.php     # visitor references, finding visits, dashboard links
 phpcs --standard=phpcs.xml.dist                       # WordPress Coding Standards 3 + PHPCompatibilityWP
-cd tests/e2e && npm install && npm test                # real Chrome: tracker, dashboard, settings, migration UI
-tests/upgrade-test.sh dist/nemvo-analytics-1.0.3.zip dist/nemvo-analytics-1.0.4.zip  # update from an older release, throwaway containers
+cd tests/e2e && npm install && npm test                # real Chrome: tracker, dashboard, a visit link, settings, migration UI
+tests/upgrade-test.sh dist/nemvo-analytics-1.0.2.zip dist/nemvo-analytics-1.0.5.zip  # update from an older release (1.0.2: later zips have no demo seeder), throwaway containers
 ```
 
 `tests/e2e/screenshots.mjs` regenerates the screenshots, icon and banners in `.wordpress-org/`.
@@ -186,6 +211,12 @@ tests/upgrade-test.sh dist/nemvo-analytics-1.0.3.zip dist/nemvo-analytics-1.0.4.
 `tools/minify-tracker.sh` regenerates the inline copy of the tracker; `build.sh` runs it. See [PUBLISHING.md](PUBLISHING.md) for releases and WordPress.org.
 
 ## Changelog
+
+### 1.0.5
+
+- `Visits` (`includes/class-visits.php`): the filters `nemvo_analytics_current_visitor`, `nemvo_analytics_find_visits` and `nemvo_analytics_dashboard_url` (see "Linking to visits from other code").
+- The dashboard opens the visit named by `#visit=<id>` and then drops it from the address.
+- Tested up to WordPress 7.2.
 
 ### 1.0.4
 

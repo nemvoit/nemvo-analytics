@@ -2,9 +2,9 @@
 Contributors: fpoller
 Tags: analytics, statistics, privacy, bot detection, b2b
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -68,6 +68,7 @@ For stronger proof, connect a self-hosted [Cap](https://capjs.js.org) server. Th
 
 * `nemvoAnalyticsTrack( name, label )` and `data-nemvo-analytics-event` / `data-nemvo-analytics-label` attributes for your own events. The names used up to 1.0.2 (`nvaTrack`, `data-nva-event`, `data-nva-label`) keep working.
 * Filters: `nemvo_analytics_should_track`, `nemvo_analytics_allowed_hosts`, `nemvo_analytics_spam_referrers`, `nemvo_analytics_dns_servers`, `nemvo_analytics_rate_limit`.
+* Link what a visitor did on your site to their visit: `apply_filters( 'nemvo_analytics_current_visitor', '' )` gives the current request's anonymous visitor reference (empty when the request is not tracked); keep it with the time, and `apply_filters( 'nemvo_analytics_find_visits', array(), $refs )` later finds the visits (company, location, pages, whether it was automated, and a link to it). `apply_filters( 'nemvo_analytics_dashboard_url', '', $args )` builds a link to the dashboard for a visit, a date range or filters. A dashboard address ending in `visit=<id>` opens that visit.
 * REST namespace `nemvo-analytics/v1`; the old `nemvo/v1` routes stay registered for pages cached before 1.0.3.
 * WP-CLI: `wp nemvo-analytics status | install | migrate | queue work | lookup | geoip-update | purge | report`.
 * Configuration through wp-config.php constants or environment variables (`NEMVO_ANALYTICS_DB_*`, `NEMVO_ANALYTICS_QUEUE_URL`, `NEMVO_ANALYTICS_CAP_*`, `_FILE` variants for Docker secrets). Passwords and keys saved on the settings page are stored encrypted (key from your WordPress salts, or `NEMVO_ANALYTICS_KEY`).
@@ -157,6 +158,11 @@ The minified and WASM files are unmodified copies of the published npm packages.
 
 == Changelog ==
 
+= 1.0.5 =
+* New: other plugins and themes can link what a visitor did to the visit in the dashboard, through three filters: `nemvo_analytics_current_visitor`, `nemvo_analytics_find_visits` and `nemvo_analytics_dashboard_url` (see For developers). The visitor reference is the same anonymous code the plugin stores with each visit, never the IP address, and it is empty for requests that are not tracked.
+* New: a dashboard address with `visit=<id>` in it opens that visit.
+* Tested with WordPress 7.2.
+
 = 1.0.4 =
 * Changed: the bundled Cap widget is updated from 0.1.58 to 0.1.63. Only `cap.min.js` changes; the WASM solvers and pako stay the same, and the widget still loads nothing from other sites.
 * Cap's browser check keeps running isolated from your page, as before. Cap site keys that block automated clicks and typing, score behavior with blocking on, or block AI agents can't be used with the plugin.
@@ -192,6 +198,9 @@ The minified and WASM files are unmodified copies of the published npm packages.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Lets other plugins link to a visit in the dashboard. No database change.
 
 = 1.0.4 =
 Updates the bundled Cap widget to 0.1.63.

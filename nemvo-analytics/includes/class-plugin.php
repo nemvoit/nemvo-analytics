@@ -49,6 +49,7 @@ final class Plugin {
 		add_action( 'rest_api_init', array( Cap::class, 'register_routes' ) );
 
 		Tracker::init();
+		Visits::init();
 		Cron::init();
 		Health::init();
 		Install::maybe_upgrade();

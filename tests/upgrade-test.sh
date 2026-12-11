@@ -15,6 +15,7 @@ project=nemvo-analytics-upgrade
 port=${UPGRADE_PORT:-8098}
 url="http://localhost:$port"
 work=$(mktemp -d)
+chmod 755 "$work" # WordPress reads the zips as www-data, also when this script runs as root.
 # KEEP=1 leaves the containers running for a look around (remove them with: docker compose -p nemvo-analytics-upgrade down -v).
 [ -n "${KEEP:-}" ] || trap 'docker compose -p $project -f "$work/compose.yml" down -v >/dev/null 2>&1; rm -rf "$work"' EXIT
 
