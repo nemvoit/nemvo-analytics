@@ -17,8 +17,8 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - id: version
@@ -33,7 +33,7 @@ jobs:
       - run: ./build.sh
       - name: Release notes from readme.txt
         run: awk -v v="= ${{ steps.version.outputs.version }} =" '$0 == v { f = 1; next } /^=/ { f = 0 } f' nemvo-analytics/readme.txt > notes.md
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Nemvo Analytics ${{ steps.version.outputs.version }}
           body_path: notes.md
@@ -46,8 +46,8 @@ jobs:
     if: vars.WPORG_DEPLOY == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Deploy exactly what the zip holds (the dev-only seeder is left out of it).
