@@ -2,52 +2,43 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nemvo Analytics 1.0.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-analytics\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T12:59:22+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-17T01:57:47+00:00\n"
+"Project-Id-Version: Nemvo Analytics 1.0.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-analytics\n"
 "X-Domain: nemvo-analytics\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: nemvo-analytics.php
+#: nemvo-analytics.php:3
+#: includes/class-admin.php:63
+#: includes/class-admin.php:64
 msgid "Nemvo Analytics"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: nemvo-analytics.php
+#: nemvo-analytics.php:4
 msgid "https://github.com/nemvoit/nemvo-analytics"
 msgstr ""
 
 #. Description of the plugin
-#: nemvo-analytics.php
+#: nemvo-analytics.php:5
 msgid "Privacy-friendly, self-hosted web analytics: traffic sources, pages, engagement, countries, visiting companies, devices and goals, with bot detection. No cookies, no third-party services."
 msgstr ""
 
 #. Author of the plugin
-#: nemvo-analytics.php
+#: nemvo-analytics.php:9
 msgid "Nemvo"
 msgstr ""
 
 #. Author URI of the plugin
-#: nemvo-analytics.php
+#: nemvo-analytics.php:10
 msgid "https://nemvo.eu"
-msgstr ""
-
-#: includes/class-admin.php:63
-#: includes/class-admin.php:64
-#: includes/class-health.php:237
-#: templates/dashboard.php:13
-#: templates/settings.php:316
-#: assets/js/dashboard.js:765
-#: assets/js/dashboard.js:1038
-#: assets/js/dashboard.js:3030
-msgid "Analytics"
 msgstr ""
 
 #: includes/class-admin.php:71
@@ -64,7 +55,7 @@ msgstr ""
 #: includes/class-admin.php:72
 #: templates/settings.php:318
 #: assets/js/dashboard.js:767
-#: assets/js/dashboard.js:2882
+#: assets/js/dashboard.js:2900
 msgid "Realtime"
 msgstr ""
 
@@ -92,7 +83,7 @@ msgstr ""
 
 #: includes/class-admin.php:262
 #: templates/settings.php:351
-#: assets/js/dashboard.js:1349
+#: assets/js/dashboard.js:1367
 msgid "Setup checklist"
 msgstr ""
 
@@ -113,14 +104,14 @@ msgstr ""
 #: includes/class-report.php:54
 #: assets/js/dashboard.js:833
 #: assets/js/dashboard.js:846
-#: assets/js/dashboard.js:2692
+#: assets/js/dashboard.js:2710
 msgid "Visitors"
 msgstr ""
 
 #: includes/class-admin.php:319
 #: includes/class-report.php:55
 #: assets/js/dashboard.js:835
-#: assets/js/dashboard.js:2691
+#: assets/js/dashboard.js:2709
 msgid "Pageviews"
 msgstr ""
 
@@ -143,7 +134,7 @@ msgstr ""
 
 #: includes/class-admin.php:333
 #: includes/class-report.php:91
-#: assets/js/dashboard.js:992
+#: assets/js/dashboard.js:1007
 msgid "Top pages"
 msgstr ""
 
@@ -254,7 +245,6 @@ msgstr ""
 msgid "Cap answered, but the keys could not be checked: %s"
 msgstr ""
 
-#. translators: %s: error message from Cap
 #: includes/class-cap.php:288
 msgid "unknown error"
 msgstr ""
@@ -273,7 +263,6 @@ msgstr ""
 msgid "Could not reach %1$s: %2$s"
 msgstr ""
 
-#. translators: 1: host:port, 2: error message
 #: includes/class-connection.php:59
 msgid "no answer"
 msgstr ""
@@ -304,7 +293,6 @@ msgstr ""
 msgid "Connected to %s."
 msgstr ""
 
-#. translators: %s: database server version
 #: includes/class-db.php:597
 msgid "Warning: the user may lack the CREATE privilege needed to create tables."
 msgstr ""
@@ -366,7 +354,6 @@ msgstr ""
 msgid "The server cannot load its own home page"
 msgstr ""
 
-#. translators: %s: error message
 #: includes/class-diagnostics.php:159
 #, php-format
 msgid "So the page could not be checked from here (%s). Use the live check below instead."
@@ -390,7 +377,6 @@ msgstr ""
 msgid "The home page answered HTTP %d"
 msgstr ""
 
-#. translators: %d: HTTP status
 #: includes/class-diagnostics.php:173
 msgid "For example a maintenance mode or password protection. Visitors only get the tracker on pages that load normally."
 msgstr ""
@@ -408,7 +394,6 @@ msgstr ""
 msgid "A page cache or CDN answers for the site"
 msgstr ""
 
-#. translators: %s: response headers
 #: includes/class-diagnostics.php:187
 #, php-format
 msgid "Seen: %s. Pages cached before Nemvo Analytics was activated do not have the tracker; clear the cache."
@@ -427,7 +412,6 @@ msgstr ""
 msgid "The collection endpoint could not be tested from the server"
 msgstr ""
 
-#. translators: %s: error message
 #: includes/class-diagnostics.php:223
 #, php-format
 msgid "%s. Use the live check below."
@@ -451,7 +435,6 @@ msgstr ""
 msgid "The collection endpoint is blocked (HTTP %d)"
 msgstr ""
 
-#. translators: %d: HTTP status
 #: includes/class-diagnostics.php:236
 msgid "A security plugin or firewall blocks /wp-json/nemvo-analytics/v1/e. Allow it, and /wp-json/nemvo/v1/e for pages cached before version 1.0.3: they must accept anonymous POST requests."
 msgstr ""
@@ -462,7 +445,6 @@ msgstr ""
 msgid "The collection endpoint fails (HTTP %d)"
 msgstr ""
 
-#. translators: %d: HTTP status
 #: includes/class-diagnostics.php:239
 msgid "Check the PHP error log; with WP_DEBUG_LOG on, WordPress writes it to wp-content/debug.log."
 msgstr ""
@@ -473,7 +455,6 @@ msgstr ""
 msgid "The test hit was answered (HTTP %d) but not stored"
 msgstr ""
 
-#. translators: %d: HTTP status
 #: includes/class-diagnostics.php:242
 msgid "Usually the server's own address is excluded, or tracking is paused. The live check below shows the reason for real visits."
 msgstr ""
@@ -524,11 +505,10 @@ msgstr ""
 
 #. translators: %s: error message
 #: includes/class-health.php:125
-#: assets/js/dashboard.js:3034
+#: assets/js/dashboard.js:3052
 msgid "The statistics database is not reachable"
 msgstr ""
 
-#. translators: %s: error message
 #: includes/class-health.php:125
 #, php-format
 msgid "Hits are not saved: %s"
@@ -564,7 +544,6 @@ msgstr ""
 msgid "Hits arrive from a private address without a forwarded visitor address, so all visitors look the same and location and company lookups fail. Make the reverse proxy send X-Forwarded-For or X-Real-IP."
 msgstr ""
 
-#. translators: %s: header name
 #: includes/class-health.php:151
 #, php-format
 msgid "Hits carry a %s header, but forwarded addresses are not trusted. Set \"Forwarded visitor addresses\" under Geolocation to Automatic or Always."
@@ -583,7 +562,6 @@ msgstr ""
 msgid "The IP location database is old"
 msgstr ""
 
-#. translators: %d: days
 #: includes/class-health.php:161
 #, php-format
 msgid "Built %d days ago. Update it, or turn on monthly updates."
@@ -602,7 +580,6 @@ msgstr ""
 msgid "The queue is not reachable"
 msgstr ""
 
-#. translators: %s: error message
 #: includes/class-health.php:173
 #, php-format
 msgid "Hits are written directly to the database meanwhile. %s"
@@ -613,7 +590,6 @@ msgstr ""
 msgid "The queue is not being processed"
 msgstr ""
 
-#. translators: %s: number of hits
 #: includes/class-health.php:176
 #, php-format
 msgid "%s hits are waiting. Start the worker (wp nemvo-analytics queue work --loop) or make sure WP-Cron runs."
@@ -624,7 +600,6 @@ msgstr ""
 msgid "The queue is working"
 msgstr ""
 
-#. translators: %s: number of hits
 #: includes/class-health.php:179
 #, php-format
 msgid "%s hits waiting."
@@ -664,6 +639,15 @@ msgstr ""
 
 #: includes/class-health.php:234
 msgid "Nemvo Analytics is set up correctly"
+msgstr ""
+
+#: includes/class-health.php:237
+#: templates/dashboard.php:13
+#: templates/settings.php:316
+#: assets/js/dashboard.js:765
+#: assets/js/dashboard.js:1053
+#: assets/js/dashboard.js:3048
+msgid "Analytics"
 msgstr ""
 
 #: includes/class-health.php:240
@@ -713,13 +697,11 @@ msgstr ""
 msgid "Writing to the target database failed: %s"
 msgstr ""
 
-#. translators: %s: number of rows
 #: includes/class-migration.php:185
 #, php-format
 msgid "Done: %s rows copied. Statistics are now stored in the new location."
 msgstr ""
 
-#. translators: 1: rows copied, 2: rows in total
 #: includes/class-migration.php:187
 #, php-format
 msgid "Copying… %1$s of %2$s rows"
@@ -831,13 +813,13 @@ msgstr ""
 
 #: includes/class-report.php:93
 #: includes/class-report.php:115
-#: assets/js/dashboard.js:1980
-#: assets/js/dashboard.js:2873
+#: assets/js/dashboard.js:1998
+#: assets/js/dashboard.js:2891
 msgid "Countries"
 msgstr ""
 
 #: includes/class-report.php:94
-#: assets/js/dashboard.js:1005
+#: assets/js/dashboard.js:1020
 msgid "Companies"
 msgstr ""
 
@@ -983,13 +965,13 @@ msgstr ""
 
 #: templates/settings.php:334
 #: templates/settings.php:436
-#: assets/js/dashboard.js:1015
+#: assets/js/dashboard.js:1030
 msgid "Goals"
 msgstr ""
 
 #: templates/settings.php:335
 #: templates/settings.php:497
-#: assets/js/dashboard.js:1003
+#: assets/js/dashboard.js:1018
 msgid "Companies & networks"
 msgstr ""
 
@@ -1001,7 +983,7 @@ msgstr ""
 #: templates/settings.php:337
 #: templates/settings.php:589
 #: assets/js/dashboard.js:283
-#: assets/js/dashboard.js:2518
+#: assets/js/dashboard.js:2536
 msgid "Automated traffic"
 msgstr ""
 
@@ -1045,7 +1027,7 @@ msgstr ""
 
 #: templates/settings.php:355
 #: templates/settings.php:358
-#: assets/js/dashboard.js:1342
+#: assets/js/dashboard.js:1360
 msgid "Check tracking"
 msgstr ""
 
@@ -1070,8 +1052,8 @@ msgid "Result"
 msgstr ""
 
 #: templates/settings.php:372
-#: assets/js/dashboard.js:1855
-#: assets/js/dashboard.js:2065
+#: assets/js/dashboard.js:1873
+#: assets/js/dashboard.js:2083
 msgid "Details"
 msgstr ""
 
@@ -1174,7 +1156,7 @@ msgid "Site search terms"
 msgstr ""
 
 #: templates/settings.php:427
-#: assets/js/dashboard.js:2696
+#: assets/js/dashboard.js:2714
 msgid "Scroll depth"
 msgstr ""
 
@@ -1428,7 +1410,7 @@ msgid "Every visit is recorded, and gets a bot score from 0 to 100. The dashboar
 msgstr ""
 
 #: templates/settings.php:592
-#: assets/js/dashboard.js:2555
+#: assets/js/dashboard.js:2573
 msgid "Signal"
 msgstr ""
 
@@ -1675,7 +1657,6 @@ msgstr ""
 msgid "%1$s · %2$s waiting · worker last ran %3$s"
 msgstr ""
 
-#. translators: 1: host:port, 2: number of waiting hits, 3: time of the last worker run
 #: templates/settings.php:780
 msgid "never"
 msgstr ""
@@ -1683,7 +1664,7 @@ msgstr ""
 #. translators: %s: time difference
 #: templates/settings.php:780
 #: assets/js/settings.js:331
-#, php-format,js-format
+#, js-format,php-format
 msgid "%s ago"
 msgstr ""
 
@@ -1785,7 +1766,6 @@ msgstr ""
 msgid "Suggested wording for your privacy policy is in the %1$s. The %2$s shortcode adds an opt-out checkbox to any page."
 msgstr ""
 
-#. translators: 1: link to the privacy policy guide, 2: shortcode
 #: templates/settings.php:843
 msgid "privacy policy guide"
 msgstr ""
@@ -1923,8 +1903,8 @@ msgid "Channel"
 msgstr ""
 
 #: assets/js/dashboard.js:245
-#: assets/js/dashboard.js:2324
-#: assets/js/dashboard.js:2405
+#: assets/js/dashboard.js:2342
+#: assets/js/dashboard.js:2423
 #: assets/js/settings.js:83
 msgid "Source"
 msgstr ""
@@ -1955,8 +1935,8 @@ msgstr ""
 
 #: assets/js/dashboard.js:252
 #: assets/js/dashboard.js:323
-#: assets/js/dashboard.js:2679
-#: assets/js/dashboard.js:2962
+#: assets/js/dashboard.js:2697
+#: assets/js/dashboard.js:2980
 msgid "Page"
 msgstr ""
 
@@ -1985,8 +1965,8 @@ msgid "City"
 msgstr ""
 
 #: assets/js/dashboard.js:259
-#: assets/js/dashboard.js:1029
-#: assets/js/dashboard.js:2409
+#: assets/js/dashboard.js:1044
+#: assets/js/dashboard.js:2427
 msgid "Language"
 msgstr ""
 
@@ -2000,14 +1980,14 @@ msgid "Network type"
 msgstr ""
 
 #: assets/js/dashboard.js:262
-#: assets/js/dashboard.js:2579
+#: assets/js/dashboard.js:2597
 msgid "Network owner"
 msgstr ""
 
 #: assets/js/dashboard.js:263
-#: assets/js/dashboard.js:1025
-#: assets/js/dashboard.js:2324
-#: assets/js/dashboard.js:2408
+#: assets/js/dashboard.js:1040
+#: assets/js/dashboard.js:2342
+#: assets/js/dashboard.js:2426
 msgid "Device"
 msgstr ""
 
@@ -2016,7 +1996,7 @@ msgid "Operating system"
 msgstr ""
 
 #: assets/js/dashboard.js:265
-#: assets/js/dashboard.js:1027
+#: assets/js/dashboard.js:1042
 msgid "Browser"
 msgstr ""
 
@@ -2058,15 +2038,15 @@ msgid "Content"
 msgstr ""
 
 #: assets/js/dashboard.js:278
-#: assets/js/dashboard.js:2324
-#: assets/js/dashboard.js:2406
+#: assets/js/dashboard.js:2342
+#: assets/js/dashboard.js:2424
 #: assets/js/settings.js:61
 msgid "Location"
 msgstr ""
 
 #: assets/js/dashboard.js:279
-#: assets/js/dashboard.js:2324
-#: assets/js/dashboard.js:2407
+#: assets/js/dashboard.js:2342
+#: assets/js/dashboard.js:2425
 msgid "Organisation"
 msgstr ""
 
@@ -2202,8 +2182,8 @@ msgid "Visitor %s"
 msgstr ""
 
 #: assets/js/dashboard.js:401
-#: assets/js/dashboard.js:1805
-#: assets/js/dashboard.js:2803
+#: assets/js/dashboard.js:1823
+#: assets/js/dashboard.js:2821
 msgid "(none)"
 msgstr ""
 
@@ -2259,7 +2239,7 @@ msgstr ""
 
 #: assets/js/dashboard.js:834
 #: assets/js/dashboard.js:847
-#: assets/js/dashboard.js:2680
+#: assets/js/dashboard.js:2698
 msgid "Visits"
 msgstr ""
 
@@ -2272,9 +2252,9 @@ msgid "Conversion rate"
 msgstr ""
 
 #: assets/js/dashboard.js:841
-#: assets/js/dashboard.js:995
-#: assets/js/dashboard.js:2429
-#: assets/js/dashboard.js:2695
+#: assets/js/dashboard.js:1010
+#: assets/js/dashboard.js:2447
+#: assets/js/dashboard.js:2713
 msgid "Time on page"
 msgstr ""
 
@@ -2283,8 +2263,8 @@ msgid "Bounce"
 msgstr ""
 
 #: assets/js/dashboard.js:850
-#: assets/js/dashboard.js:2324
-#: assets/js/dashboard.js:2402
+#: assets/js/dashboard.js:2342
+#: assets/js/dashboard.js:2420
 msgid "Duration"
 msgstr ""
 
@@ -2301,7 +2281,7 @@ msgid "Scroll"
 msgstr ""
 
 #: assets/js/dashboard.js:855
-#: assets/js/dashboard.js:2693
+#: assets/js/dashboard.js:2711
 msgid "Entrances"
 msgstr ""
 
@@ -2310,13 +2290,13 @@ msgid "Exits"
 msgstr ""
 
 #: assets/js/dashboard.js:857
-#: assets/js/dashboard.js:2694
+#: assets/js/dashboard.js:2712
 msgid "Exit rate"
 msgstr ""
 
 #: assets/js/dashboard.js:858
-#: assets/js/dashboard.js:1016
-#: assets/js/dashboard.js:2404
+#: assets/js/dashboard.js:1031
+#: assets/js/dashboard.js:2422
 msgid "Events"
 msgstr ""
 
@@ -2325,13 +2305,13 @@ msgid "Share"
 msgstr ""
 
 #: assets/js/dashboard.js:864
-#: assets/js/dashboard.js:2544
+#: assets/js/dashboard.js:2562
 msgid "People"
 msgstr ""
 
 #: assets/js/dashboard.js:865
-#: assets/js/dashboard.js:2292
-#: assets/js/dashboard.js:2544
+#: assets/js/dashboard.js:2310
+#: assets/js/dashboard.js:2562
 msgid "Automated"
 msgstr ""
 
@@ -2339,751 +2319,751 @@ msgstr ""
 msgid "All traffic"
 msgstr ""
 
-#: assets/js/dashboard.js:974
+#: assets/js/dashboard.js:989
 msgid "Date range and filters"
 msgstr ""
 
-#: assets/js/dashboard.js:975
+#: assets/js/dashboard.js:990
 msgid "Key metrics"
 msgstr ""
 
-#: assets/js/dashboard.js:980
+#: assets/js/dashboard.js:995
 msgid "Traffic sources"
 msgstr ""
 
-#: assets/js/dashboard.js:982
+#: assets/js/dashboard.js:997
 msgid "Channels"
 msgstr ""
 
-#: assets/js/dashboard.js:983
-#: assets/js/dashboard.js:2872
+#: assets/js/dashboard.js:998
+#: assets/js/dashboard.js:2890
 msgid "Sources"
 msgstr ""
 
-#: assets/js/dashboard.js:984
+#: assets/js/dashboard.js:999
 msgid "Referrers"
 msgstr ""
 
-#: assets/js/dashboard.js:985
+#: assets/js/dashboard.js:1000
 msgid "Campaigns"
 msgstr ""
 
-#: assets/js/dashboard.js:990
-#: assets/js/dashboard.js:2324
-#: assets/js/dashboard.js:2403
+#: assets/js/dashboard.js:1005
+#: assets/js/dashboard.js:2342
+#: assets/js/dashboard.js:2421
 msgid "Pages"
 msgstr ""
 
-#: assets/js/dashboard.js:993
+#: assets/js/dashboard.js:1008
 msgid "Entry pages"
 msgstr ""
 
-#: assets/js/dashboard.js:994
+#: assets/js/dashboard.js:1009
 msgid "Exit pages"
 msgstr ""
 
-#: assets/js/dashboard.js:995
+#: assets/js/dashboard.js:1010
 msgid "Average engaged time on your 30 most visited pages."
 msgstr ""
 
-#: assets/js/dashboard.js:1005
+#: assets/js/dashboard.js:1020
 msgid "Organisations visiting from their own network or an office line. Click one to see its visits."
 msgstr ""
 
-#: assets/js/dashboard.js:1006
+#: assets/js/dashboard.js:1021
 msgid "Network types"
 msgstr ""
 
-#: assets/js/dashboard.js:1007
+#: assets/js/dashboard.js:1022
 msgid "Providers"
 msgstr ""
 
-#: assets/js/dashboard.js:1009
+#: assets/js/dashboard.js:1024
 msgid "No companies identified in this period."
 msgstr ""
 
-#: assets/js/dashboard.js:1009
+#: assets/js/dashboard.js:1024
 msgid "Install the free network database under Settings › Companies & networks to see who visits."
 msgstr ""
 
-#: assets/js/dashboard.js:1013
+#: assets/js/dashboard.js:1028
 msgid "Goals & events"
 msgstr ""
 
-#: assets/js/dashboard.js:1023
+#: assets/js/dashboard.js:1038
 msgid "Devices"
 msgstr ""
 
-#: assets/js/dashboard.js:1026
+#: assets/js/dashboard.js:1041
 msgid "OS"
 msgstr ""
 
-#: assets/js/dashboard.js:1028
+#: assets/js/dashboard.js:1043
 msgid "Screen"
 msgstr ""
 
-#: assets/js/dashboard.js:1125
+#: assets/js/dashboard.js:1143
 msgid "Custom range"
 msgstr ""
 
-#: assets/js/dashboard.js:1132
+#: assets/js/dashboard.js:1150
 msgid "Compare with"
 msgstr ""
 
-#: assets/js/dashboard.js:1134
+#: assets/js/dashboard.js:1152
 msgid "vs. previous period"
 msgstr ""
 
-#: assets/js/dashboard.js:1135
+#: assets/js/dashboard.js:1153
 msgid "vs. same period last year"
 msgstr ""
 
-#: assets/js/dashboard.js:1136
+#: assets/js/dashboard.js:1154
 msgid "No comparison"
 msgstr ""
 
-#: assets/js/dashboard.js:1142
+#: assets/js/dashboard.js:1160
 msgid "Traffic"
 msgstr ""
 
-#: assets/js/dashboard.js:1143
+#: assets/js/dashboard.js:1161
 msgid "Crawlers, scrapers, spam and fake hits"
 msgstr ""
 
-#: assets/js/dashboard.js:1153
+#: assets/js/dashboard.js:1171
 msgid "Edit filter"
 msgstr ""
 
 #. translators: %s: filter description
-#: assets/js/dashboard.js:1164
+#: assets/js/dashboard.js:1182
 #, js-format
 msgid "Remove filter %s"
 msgstr ""
 
-#: assets/js/dashboard.js:1176
+#: assets/js/dashboard.js:1194
 msgid "Previous period"
 msgstr ""
 
-#: assets/js/dashboard.js:1178
+#: assets/js/dashboard.js:1196
 msgid "Next period"
 msgstr ""
 
-#: assets/js/dashboard.js:1186
+#: assets/js/dashboard.js:1204
 msgid "Filter"
 msgstr ""
 
-#: assets/js/dashboard.js:1187
+#: assets/js/dashboard.js:1205
 msgid "Clear all"
 msgstr ""
 
-#: assets/js/dashboard.js:1189
+#: assets/js/dashboard.js:1207
 msgid "Raw pageviews for this period as CSV"
 msgstr ""
 
-#: assets/js/dashboard.js:1189
+#: assets/js/dashboard.js:1207
 msgid "Export"
 msgstr ""
 
-#: assets/js/dashboard.js:1220
-#: assets/js/dashboard.js:2575
+#: assets/js/dashboard.js:1238
+#: assets/js/dashboard.js:2593
 msgid "From"
 msgstr ""
 
-#: assets/js/dashboard.js:1221
+#: assets/js/dashboard.js:1239
 msgid "To"
 msgstr ""
 
-#: assets/js/dashboard.js:1222
+#: assets/js/dashboard.js:1240
 msgid "Apply"
 msgstr ""
 
-#: assets/js/dashboard.js:1292
+#: assets/js/dashboard.js:1310
 msgid "Start typing…"
 msgstr ""
 
-#: assets/js/dashboard.js:1320
+#: assets/js/dashboard.js:1338
 msgid "Dimension"
 msgstr ""
 
-#: assets/js/dashboard.js:1321
+#: assets/js/dashboard.js:1339
 msgid "Condition"
 msgstr ""
 
-#: assets/js/dashboard.js:1322
+#: assets/js/dashboard.js:1340
 msgid "Value"
 msgstr ""
 
-#: assets/js/dashboard.js:1323
+#: assets/js/dashboard.js:1341
 msgid "Update filter"
 msgstr ""
 
-#: assets/js/dashboard.js:1323
+#: assets/js/dashboard.js:1341
 msgid "Add filter"
 msgstr ""
 
-#: assets/js/dashboard.js:1333
+#: assets/js/dashboard.js:1351
 msgid "Tracking is paused, so no new visits are recorded."
 msgstr ""
 
-#: assets/js/dashboard.js:1333
+#: assets/js/dashboard.js:1351
 msgid "Turn it back on"
 msgstr ""
 
-#: assets/js/dashboard.js:1336
+#: assets/js/dashboard.js:1354
 msgid "Showing automated traffic only: crawlers, scrapers, spam and fake hits. Open a visit in the visit log to see why it was flagged."
 msgstr ""
 
 #. translators: %s: number of automated visits
-#: assets/js/dashboard.js:1340
+#: assets/js/dashboard.js:1358
 #, js-format
 msgid "No visits by people in this period, but %s automated visit. Automated traffic is kept out of these numbers."
 msgid_plural "No visits by people in this period, but %s automated visits. Automated traffic is kept out of these numbers."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/dashboard.js:1340
+#: assets/js/dashboard.js:1358
 msgid "Show automated traffic"
 msgstr ""
 
-#: assets/js/dashboard.js:1342
+#: assets/js/dashboard.js:1360
 msgid "No visits in this period yet. Logged-in administrators and editors are not counted, and private windows in Firefox and Brave send a privacy signal this site respects. Check tracking (under Settings) shows what happens to each visit."
 msgstr ""
 
 #. translators: %s: number of setup issues
-#: assets/js/dashboard.js:1348
+#: assets/js/dashboard.js:1366
 #, js-format
 msgid "%s setup issue"
 msgid_plural "%s setup issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/dashboard.js:1362
+#: assets/js/dashboard.js:1380
 msgid "Dismiss"
 msgstr ""
 
 #. translators: %s: change in percentage points
-#: assets/js/dashboard.js:1386
+#: assets/js/dashboard.js:1404
 #, js-format
 msgid "%s pp"
 msgstr ""
 
 #. translators: %s: value in the comparison period
-#: assets/js/dashboard.js:1395
+#: assets/js/dashboard.js:1413
 #, js-format
 msgid "Comparison period: %s"
 msgstr ""
 
-#: assets/js/dashboard.js:1400
+#: assets/js/dashboard.js:1418
 msgid "up"
 msgstr ""
 
-#: assets/js/dashboard.js:1400
+#: assets/js/dashboard.js:1418
 msgid "down"
 msgstr ""
 
 #. translators: %s: conversion rate
-#: assets/js/dashboard.js:1415
+#: assets/js/dashboard.js:1433
 #, js-format
 msgid "%s of visits"
 msgstr ""
 
 #. translators: %s: average scroll depth
-#: assets/js/dashboard.js:1418
+#: assets/js/dashboard.js:1436
 #, js-format
 msgid "%s scrolled"
 msgstr ""
 
 #. translators: %s: minutes (chart axis)
-#: assets/js/dashboard.js:1493
+#: assets/js/dashboard.js:1511
 #, js-format
 msgid "%sm"
 msgstr ""
 
-#: assets/js/dashboard.js:1508
-#: assets/js/dashboard.js:1509
+#: assets/js/dashboard.js:1526
+#: assets/js/dashboard.js:1527
 msgid "Show chart"
 msgstr ""
 
-#: assets/js/dashboard.js:1508
-#: assets/js/dashboard.js:1509
+#: assets/js/dashboard.js:1526
+#: assets/js/dashboard.js:1527
 msgid "Show as table"
 msgstr ""
 
-#: assets/js/dashboard.js:1532
+#: assets/js/dashboard.js:1550
 msgid "Metric"
 msgstr ""
 
-#: assets/js/dashboard.js:1537
+#: assets/js/dashboard.js:1555
 msgid "Hours"
 msgstr ""
 
-#: assets/js/dashboard.js:1537
+#: assets/js/dashboard.js:1555
 msgid "Days"
 msgstr ""
 
-#: assets/js/dashboard.js:1537
+#: assets/js/dashboard.js:1555
 msgid "Weeks"
 msgstr ""
 
-#: assets/js/dashboard.js:1537
+#: assets/js/dashboard.js:1555
 msgid "Months"
 msgstr ""
 
-#: assets/js/dashboard.js:1540
+#: assets/js/dashboard.js:1558
 msgid "Interval"
 msgstr ""
 
-#: assets/js/dashboard.js:1577
+#: assets/js/dashboard.js:1595
 msgid "Period"
 msgstr ""
 
-#: assets/js/dashboard.js:1577
+#: assets/js/dashboard.js:1595
 msgid "Comparison"
 msgstr ""
 
-#: assets/js/dashboard.js:1653
+#: assets/js/dashboard.js:1671
 msgid "Use the arrow keys to read values."
 msgstr ""
 
-#: assets/js/dashboard.js:1672
+#: assets/js/dashboard.js:1690
 msgid "Click to zoom in"
 msgstr ""
 
-#: assets/js/dashboard.js:1733
+#: assets/js/dashboard.js:1751
 msgid "Where visitors came from and went next"
 msgstr ""
 
 #. translators: %s: page path
-#: assets/js/dashboard.js:1735
+#: assets/js/dashboard.js:1753
 #, js-format
 msgid "Page journey for %s"
 msgstr ""
 
-#: assets/js/dashboard.js:1740
-#: assets/js/dashboard.js:2425
-#: assets/js/dashboard.js:2689
+#: assets/js/dashboard.js:1758
+#: assets/js/dashboard.js:2443
+#: assets/js/dashboard.js:2707
 msgid "Open the page"
 msgstr ""
 
-#: assets/js/dashboard.js:1794
+#: assets/js/dashboard.js:1812
 msgid "All events"
 msgstr ""
 
-#: assets/js/dashboard.js:1796
+#: assets/js/dashboard.js:1814
 msgid "Only visits with this event"
 msgstr ""
 
-#: assets/js/dashboard.js:1802
+#: assets/js/dashboard.js:1820
 msgid "Label"
 msgstr ""
 
-#: assets/js/dashboard.js:1816
+#: assets/js/dashboard.js:1834
 msgid "No goals are set up yet."
 msgstr ""
 
-#: assets/js/dashboard.js:1818
+#: assets/js/dashboard.js:1836
 msgid "Add a goal"
 msgstr ""
 
-#: assets/js/dashboard.js:1843
+#: assets/js/dashboard.js:1861
 msgid "Open"
 msgstr ""
 
 #. translators: 1: rows shown, 2: total rows
-#: assets/js/dashboard.js:1854
-#: assets/js/dashboard.js:2064
+#: assets/js/dashboard.js:1872
+#: assets/js/dashboard.js:2082
 #, js-format
 msgid "%1$s of %2$s"
 msgstr ""
 
 #. translators: %s: number of visits
-#: assets/js/dashboard.js:1929
+#: assets/js/dashboard.js:1947
 #, js-format
 msgid "%s visit"
 msgid_plural "%s visits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/dashboard.js:1929
+#: assets/js/dashboard.js:1947
 msgid "Click to filter"
 msgstr ""
 
-#: assets/js/dashboard.js:1961
+#: assets/js/dashboard.js:1979
 msgid "World"
 msgstr ""
 
-#: assets/js/dashboard.js:1962
+#: assets/js/dashboard.js:1980
 msgid "Europe"
 msgstr ""
 
-#: assets/js/dashboard.js:1963
+#: assets/js/dashboard.js:1981
 msgid "Nordics"
 msgstr ""
 
-#: assets/js/dashboard.js:1964
+#: assets/js/dashboard.js:1982
 msgid "Americas"
 msgstr ""
 
-#: assets/js/dashboard.js:1965
+#: assets/js/dashboard.js:1983
 msgid "Asia-Pacific"
 msgstr ""
 
-#: assets/js/dashboard.js:1981
+#: assets/js/dashboard.js:1999
 msgid "Regions"
 msgstr ""
 
-#: assets/js/dashboard.js:1982
+#: assets/js/dashboard.js:2000
 msgid "Cities"
 msgstr ""
 
-#: assets/js/dashboard.js:1985
-#: assets/js/dashboard.js:1988
+#: assets/js/dashboard.js:2003
+#: assets/js/dashboard.js:2006
 msgid "Locations"
 msgstr ""
 
-#: assets/js/dashboard.js:2005
+#: assets/js/dashboard.js:2023
 msgid "Map view"
 msgstr ""
 
-#: assets/js/dashboard.js:2060
+#: assets/js/dashboard.js:2078
 msgid "No regions or cities yet. They need the city edition of the IP database or a CDN that sends location headers."
 msgstr ""
 
-#: assets/js/dashboard.js:2091
+#: assets/js/dashboard.js:2109
 msgid "Visitors by country. The list next to the map has the same numbers."
 msgstr ""
 
-#: assets/js/dashboard.js:2130
-#: assets/js/dashboard.js:2932
+#: assets/js/dashboard.js:2148
+#: assets/js/dashboard.js:2950
 msgid "visitor"
 msgid_plural "visitors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/dashboard.js:2130
-#: assets/js/dashboard.js:2160
+#: assets/js/dashboard.js:2148
+#: assets/js/dashboard.js:2178
 msgid "No visits"
 msgstr ""
 
 #. translators: %s: share of visits
-#: assets/js/dashboard.js:2132
+#: assets/js/dashboard.js:2150
 #, js-format
 msgid "%s of visits · click to filter"
 msgstr ""
 
-#: assets/js/dashboard.js:2161
+#: assets/js/dashboard.js:2179
 msgid "Click a country to filter"
 msgstr ""
 
-#: assets/js/dashboard.js:2169
+#: assets/js/dashboard.js:2187
 msgid "When people visit"
 msgstr ""
 
 #. translators: 1: weekday, 2: hour
-#: assets/js/dashboard.js:2189
+#: assets/js/dashboard.js:2207
 #, js-format
 msgid "Busiest: %1$s around %2$s. Times are in the site’s time zone; click a cell to filter."
 msgstr ""
 
-#: assets/js/dashboard.js:2216
+#: assets/js/dashboard.js:2234
 msgid "Visits by weekday and hour. A table view is available."
 msgstr ""
 
 #. translators: %s: share of all visits
-#: assets/js/dashboard.js:2246
+#: assets/js/dashboard.js:2264
 msgid "visit"
 msgid_plural "visits"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: share of all visits
-#: assets/js/dashboard.js:2246
+#: assets/js/dashboard.js:2264
 #, js-format
 msgid "%s of all visits · click to filter"
 msgstr ""
 
-#: assets/js/dashboard.js:2265
+#: assets/js/dashboard.js:2283
 msgid "Fewer"
 msgstr ""
 
-#: assets/js/dashboard.js:2267
+#: assets/js/dashboard.js:2285
 msgid "More visits"
 msgstr ""
 
 #. translators: %s: bot score from 0 to 100
-#: assets/js/dashboard.js:2292
+#: assets/js/dashboard.js:2310
 #, js-format
 msgid "Bot score %s"
 msgstr ""
 
-#: assets/js/dashboard.js:2304
+#: assets/js/dashboard.js:2322
 msgid "Visit log"
 msgstr ""
 
-#: assets/js/dashboard.js:2308
-#: assets/js/dashboard.js:2756
+#: assets/js/dashboard.js:2326
+#: assets/js/dashboard.js:2774
 msgid "Load more"
 msgstr ""
 
-#: assets/js/dashboard.js:2311
+#: assets/js/dashboard.js:2329
 msgid "Individual visits, newest first. Click one to see its pages, time on each page, events and how it was classified."
 msgstr ""
 
-#: assets/js/dashboard.js:2324
+#: assets/js/dashboard.js:2342
 msgid "Started"
 msgstr ""
 
-#: assets/js/dashboard.js:2341
+#: assets/js/dashboard.js:2359
 msgid "Reached a goal"
 msgstr ""
 
 #. translators: 1: visits shown, 2: total visits
-#: assets/js/dashboard.js:2366
+#: assets/js/dashboard.js:2384
 #, js-format
 msgid "Showing %1$s of %2$s visits"
 msgstr ""
 
-#: assets/js/dashboard.js:2380
+#: assets/js/dashboard.js:2398
 msgid "Visit"
 msgstr ""
 
 #. translators: 1: time on page, 2: scroll depth
-#: assets/js/dashboard.js:2432
+#: assets/js/dashboard.js:2450
 #, js-format
 msgid "%1$s · scrolled %2$s"
 msgstr ""
 
-#: assets/js/dashboard.js:2445
+#: assets/js/dashboard.js:2463
 msgid "No signals either way."
 msgstr ""
 
-#: assets/js/dashboard.js:2454
+#: assets/js/dashboard.js:2472
 msgid "Pages and events"
 msgstr ""
 
-#: assets/js/dashboard.js:2460
+#: assets/js/dashboard.js:2478
 msgid "Classification"
 msgstr ""
 
-#: assets/js/dashboard.js:2466
-#: assets/js/dashboard.js:2611
+#: assets/js/dashboard.js:2484
+#: assets/js/dashboard.js:2629
 msgid "automated"
 msgstr ""
 
-#: assets/js/dashboard.js:2466
+#: assets/js/dashboard.js:2484
 msgid "a person"
 msgstr ""
 
-#: assets/js/dashboard.js:2469
+#: assets/js/dashboard.js:2487
 msgid "Drill down"
 msgstr ""
 
 #. translators: %s: company name
-#: assets/js/dashboard.js:2473
+#: assets/js/dashboard.js:2491
 #, js-format
 msgid "All visits from %s"
 msgstr ""
 
-#: assets/js/dashboard.js:2474
+#: assets/js/dashboard.js:2492
 msgid "All visits by this visitor"
 msgstr ""
 
 #. translators: %s: network owner, e.g. an internet provider
-#: assets/js/dashboard.js:2475
+#: assets/js/dashboard.js:2493
 #, js-format
 msgid "All visits via %s"
 msgstr ""
 
-#: assets/js/dashboard.js:2476
+#: assets/js/dashboard.js:2494
 msgid "Visits that started on the same page"
 msgstr ""
 
-#: assets/js/dashboard.js:2480
+#: assets/js/dashboard.js:2498
 msgid "Same visitor, other visits"
 msgstr ""
 
 #. translators: %s: number of pages
-#: assets/js/dashboard.js:2498
+#: assets/js/dashboard.js:2516
 #, js-format
 msgid "%s page"
 msgid_plural "%s pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/dashboard.js:2503
+#: assets/js/dashboard.js:2521
 msgid "Visitors are only recognised within one salt period (a day by default)."
 msgstr ""
 
-#: assets/js/dashboard.js:2534
+#: assets/js/dashboard.js:2552
 msgid "Back to people"
 msgstr ""
 
-#: assets/js/dashboard.js:2534
+#: assets/js/dashboard.js:2552
 msgid "Show automated traffic on the dashboard"
 msgstr ""
 
 #. translators: %s: share of all visits
-#: assets/js/dashboard.js:2544
+#: assets/js/dashboard.js:2562
 #, js-format
 msgid "%s of all visits"
 msgstr ""
 
-#: assets/js/dashboard.js:2545
+#: assets/js/dashboard.js:2563
 msgid "Automated visits per day. They are kept out of every other number on this dashboard."
 msgstr ""
 
-#: assets/js/dashboard.js:2551
+#: assets/js/dashboard.js:2569
 msgid "Why"
 msgstr ""
 
-#: assets/js/dashboard.js:2558
-#: assets/js/dashboard.js:2591
+#: assets/js/dashboard.js:2576
+#: assets/js/dashboard.js:2609
 msgid "No automated visits in this period."
 msgstr ""
 
-#: assets/js/dashboard.js:2565
+#: assets/js/dashboard.js:2583
 msgid "Who"
 msgstr ""
 
-#: assets/js/dashboard.js:2569
+#: assets/js/dashboard.js:2587
 msgid "User agent"
 msgstr ""
 
-#: assets/js/dashboard.js:2572
-#: assets/js/dashboard.js:2582
+#: assets/js/dashboard.js:2590
+#: assets/js/dashboard.js:2600
 msgid "Nothing yet."
 msgstr ""
 
-#: assets/js/dashboard.js:2594
+#: assets/js/dashboard.js:2612
 msgid "Automated visits per day"
 msgstr ""
 
-#: assets/js/dashboard.js:2611
+#: assets/js/dashboard.js:2629
 msgid "people"
 msgstr ""
 
-#: assets/js/dashboard.js:2611
+#: assets/js/dashboard.js:2629
 msgid "Click to see that day"
 msgstr ""
 
-#: assets/js/dashboard.js:2662
+#: assets/js/dashboard.js:2680
 msgid "Page journey"
 msgstr ""
 
-#: assets/js/dashboard.js:2669
+#: assets/js/dashboard.js:2687
 msgid "Entered the site here"
 msgstr ""
 
-#: assets/js/dashboard.js:2670
+#: assets/js/dashboard.js:2688
 msgid "Left the site"
 msgstr ""
 
-#: assets/js/dashboard.js:2685
+#: assets/js/dashboard.js:2703
 msgid "No data"
 msgstr ""
 
-#: assets/js/dashboard.js:2698
+#: assets/js/dashboard.js:2716
 msgid "Came from"
 msgstr ""
 
-#: assets/js/dashboard.js:2698
+#: assets/js/dashboard.js:2716
 msgid "Went to"
 msgstr ""
 
-#: assets/js/dashboard.js:2712
+#: assets/js/dashboard.js:2730
 msgid "Filter the dashboard by this page"
 msgstr ""
 
-#: assets/js/dashboard.js:2743
-#: assets/js/dashboard.js:2744
+#: assets/js/dashboard.js:2761
+#: assets/js/dashboard.js:2762
 msgid "Search"
 msgstr ""
 
-#: assets/js/dashboard.js:2757
+#: assets/js/dashboard.js:2775
 msgid "Download CSV"
 msgstr ""
 
 #. translators: 1: rows shown, 2: total rows
-#: assets/js/dashboard.js:2829
+#: assets/js/dashboard.js:2847
 #, js-format
 msgid "Showing %1$s of %2$s"
 msgstr ""
 
-#: assets/js/dashboard.js:2829
+#: assets/js/dashboard.js:2847
 msgid "Nothing found."
 msgstr ""
 
-#: assets/js/dashboard.js:2871
+#: assets/js/dashboard.js:2889
 msgid "Active pages"
 msgstr ""
 
-#: assets/js/dashboard.js:2874
+#: assets/js/dashboard.js:2892
 msgid "Organisations"
 msgstr ""
 
-#: assets/js/dashboard.js:2876
+#: assets/js/dashboard.js:2894
 msgid "Latest activity"
 msgstr ""
 
-#: assets/js/dashboard.js:2889
+#: assets/js/dashboard.js:2907
 msgid "People on the site right now"
 msgstr ""
 
-#: assets/js/dashboard.js:2891
+#: assets/js/dashboard.js:2909
 msgid "Active in the last 5 minutes. Automated traffic is left out."
 msgstr ""
 
-#: assets/js/dashboard.js:2894
+#: assets/js/dashboard.js:2912
 msgid "Pageviews per minute, last 30 minutes"
 msgstr ""
 
-#: assets/js/dashboard.js:2915
+#: assets/js/dashboard.js:2933
 msgid "Pageviews per minute"
 msgstr ""
 
-#: assets/js/dashboard.js:2923
+#: assets/js/dashboard.js:2941
 msgid "30 min ago"
 msgstr ""
 
-#: assets/js/dashboard.js:2923
+#: assets/js/dashboard.js:2941
 msgid "15 min ago"
 msgstr ""
 
-#: assets/js/dashboard.js:2923
+#: assets/js/dashboard.js:2941
 msgid "now"
 msgstr ""
 
-#: assets/js/dashboard.js:2932
+#: assets/js/dashboard.js:2950
 msgid "pageview"
 msgid_plural "pageviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/dashboard.js:2945
+#: assets/js/dashboard.js:2963
 msgid "just now"
 msgstr ""
 
 #. translators: %s: minutes
-#: assets/js/dashboard.js:2948
+#: assets/js/dashboard.js:2966
 #, js-format
 msgid "%s min ago"
 msgstr ""
 
 #. translators: %s: time of the last update
-#: assets/js/dashboard.js:2955
+#: assets/js/dashboard.js:2973
 #, js-format
 msgid "Updated %s"
 msgstr ""
 
-#: assets/js/dashboard.js:2965
+#: assets/js/dashboard.js:2983
 msgid "Nobody right now."
 msgstr ""
 
-#: assets/js/dashboard.js:2998
+#: assets/js/dashboard.js:3016
 msgid "No activity in the last 30 minutes."
 msgstr ""
 
-#: assets/js/dashboard.js:3036
+#: assets/js/dashboard.js:3054
 msgid "Check the database settings"
 msgstr ""
 

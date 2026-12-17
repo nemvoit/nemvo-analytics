@@ -4,7 +4,7 @@ Tags: analytics, statistics, privacy, bot detection, b2b
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -83,10 +83,10 @@ Nemvo Analytics is built for sites that are not behind a page cache or a CDN. It
 == Installation ==
 
 1. Install and activate the plugin. Statistics are collected right away, in the WordPress database.
-2. Open **Analytics › Settings**. The setup checklist at the top shows what is worth doing next:
+2. Open **Nemvo Analytics › Settings**. The setup checklist at the top shows what is worth doing next:
    * Download the free IP databases: countries (or countries and cities) and networks, needed to identify companies.
    * Add goals, such as a thank-you page or a form submission.
-3. Logged-in administrators and editors are not counted. Use a private window to see your own visit under **Analytics › Realtime**.
+3. Logged-in administrators and editors are not counted. Use a private window to see your own visit under **Nemvo Analytics › Realtime**.
 
 Optional, for busy sites: a separate statistics database, the Valkey queue and Cap. Each section of the settings page explains how to set it up with Docker Compose or wp-config.php.
 
@@ -158,6 +158,9 @@ The minified and WASM files are unmodified copies of the published npm packages.
 
 == Changelog ==
 
+= 1.0.6 =
+* The admin menu is called Nemvo Analytics (was Analytics); the submenus are unchanged. Texts that name a menu say Nemvo Analytics › ….
+
 = 1.0.5 =
 * New: other plugins and themes can link what a visitor did to the visit in the dashboard, through three filters: `nemvo_analytics_current_visitor`, `nemvo_analytics_find_visits` and `nemvo_analytics_dashboard_url` (see For developers). The visitor reference is the same anonymous code the plugin stores with each visit, never the IP address, and it is empty for requests that are not tracked.
 * New: a dashboard address with `visit=<id>` in it opens that visit.
@@ -198,6 +201,9 @@ The minified and WASM files are unmodified copies of the published npm packages.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+The admin menu is now called Nemvo Analytics. Nothing else changes.
 
 = 1.0.5 =
 Lets other plugins link to a visit in the dashboard. No database change.

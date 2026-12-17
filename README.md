@@ -22,7 +22,7 @@ Nemvo Analytics is built for sites **without page caching or a CDN in front**. I
 
 ## Install
 
-Download `nemvo-analytics-x.y.z.zip` from [Releases](https://github.com/nemvoit/nemvo-analytics/releases) and upload it under **Plugins › Add New › Upload Plugin**. Statistics are collected as soon as the plugin is active. Then open **Analytics › Settings**: its setup checklist shows what is worth doing next, such as downloading the free IP databases (countries, and networks for company identification) or adding goals.
+Download `nemvo-analytics-x.y.z.zip` from [Releases](https://github.com/nemvoit/nemvo-analytics/releases) and upload it under **Plugins › Add New › Upload Plugin**. Statistics are collected as soon as the plugin is active. Then open **Nemvo Analytics › Settings**: its setup checklist shows what is worth doing next, such as downloading the free IP databases (countries, and networks for company identification) or adding goals.
 
 ## Configuration
 
@@ -211,6 +211,10 @@ tests/upgrade-test.sh dist/nemvo-analytics-1.0.2.zip dist/nemvo-analytics-1.0.5.
 `tools/minify-tracker.sh` regenerates the inline copy of the tracker; `build.sh` runs it. See [PUBLISHING.md](PUBLISHING.md) for releases and WordPress.org.
 
 ## Changelog
+
+### 1.0.6
+
+- Top-level admin menu renamed to *Nemvo Analytics* (was *Analytics*); menu slug `nemvo-analytics` unchanged, the submenus are unchanged. Docs and texts that name a menu path use *Nemvo Analytics*.
 
 ### 1.0.5
 

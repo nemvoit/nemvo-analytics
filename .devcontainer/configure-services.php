@@ -2,7 +2,7 @@
 /**
  * Points the plugin at the dev container's Valkey and Cap, and creates a Cap
  * site key through Cap's admin API (run with `wp eval-file`). The queue and
- * Cap stay off until you switch them on under Analytics > Settings.
+ * Cap stay off until you switch them on under Nemvo Analytics > Settings.
  *
  * @package NemvoAnalytics
  */
@@ -71,7 +71,7 @@ if ( '' === $services['cap_site_key'] ) {
 			WP_CLI::log( 'Created Cap site key ' . $key['siteKey'] . '.' );
 		}
 	} else {
-		WP_CLI::warning( 'Cap did not answer; set it up later under Analytics > Settings.' );
+		WP_CLI::warning( 'Cap did not answer; set it up later under Nemvo Analytics > Settings.' );
 	}
 }
 

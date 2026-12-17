@@ -60,8 +60,8 @@ class Admin {
 	 */
 	public static function menu() {
 		self::$hooks[] = add_menu_page(
-			__( 'Analytics', 'nemvo-analytics' ),
-			__( 'Analytics', 'nemvo-analytics' ),
+			__( 'Nemvo Analytics', 'nemvo-analytics' ),
+			__( 'Nemvo Analytics', 'nemvo-analytics' ),
 			Plugin::CAP_VIEW,
 			self::SLUG,
 			array( __CLASS__, 'render_dashboard' ),
