@@ -199,6 +199,26 @@ for ( $i = 0; $i < 16; $i++ ) {
 $s = nva_session( $burst );
 nva_ok( $s && (int) $s['bot_flags'] & Bot::RATE, 'too many pages too fast flagged' );
 
+WP_CLI::log( '== Opt-out and server-side counting (1.0.7)' );
+$pvf = nva_id();
+nva_hit( nva_pv( $pvf ), '81.236.10.60' );
+nva_ok( (bool) nva_session( $pvf ), 'a pageview is stored' );
+nva_hit( array( 't' => 'f', 'id' => $pvf ), '81.236.10.61' );
+nva_ok( (bool) nva_session( $pvf ), 'another visitor cannot have it dropped' );
+nva_hit( array( 't' => 'f', 'id' => 'not-an-id' ), '81.236.10.60' );
+nva_ok( (bool) nva_session( $pvf ), 'nor does a wrong id drop anything' );
+$sid = (int) nva_session( $pvf )["id"];
+nva_hit( array( 't' => 'f', 'id' => $pvf ), '81.236.10.60' );
+nva_ok( ! nva_session( $pvf ) && ! $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM `' . DB::table( 'sessions' ) . '` WHERE id = %d', $sid ) ), 'the opted-out browser has its pageview and visit dropped' ); // phpcs:ignore
+$pvg = nva_id();
+$pvh = nva_id();
+nva_hit( nva_pv( $pvg ), '81.236.10.62' );
+nva_hit( nva_pv( $pvh, array( 'u' => home_url( '/contact/' ) ) ), '81.236.10.62' );
+$two = nva_session( $pvg );
+nva_hit( array( 't' => 'f', 'id' => $pvh ), '81.236.10.62' );
+$one = nva_session( $pvg );
+nva_ok( $two && 2 === (int) $two["pageviews"] && $one && 1 === (int) $one["pageviews"] && ! nva_session( $pvh ), 'in a visit of two pages only the dropped one goes' );
+
 WP_CLI::log( '== Queue' );
 $services                  = Settings::services();
 $services['queue_enabled'] = 1;
@@ -222,6 +242,12 @@ nva_hit( array( 't' => 'ev', 'id' => $pvq, 'n' => 'File download', 'l' => '/x.pd
 nva_ok( 3 === Queue::length(), 'engagement and event queued behind it' );
 $n = Queue::work( 5 );
 $s = nva_session( $pvq );
+$pvw = nva_id();
+nva_hit( nva_pv( $pvw ), '81.236.10.63' );
+nva_hit( array( 't' => 'f', 'id' => $pvw ), '81.236.10.63' );
+Queue::work( 5 );
+nva_ok( ! nva_session( $pvw ) && isset( Collector::forgotten()[ $pvw ] ), 'a pageview dropped while it waited in the queue is never written' );
+delete_transient( Collector::FORGET_TRANSIENT );
 nva_ok( 3 === $n && $s && 12 === (int) $s['duration'] && 1 === (int) $s['events'], 'worker wrote the batch in order (duration 12 s, 1 event)' );
 $batch_pvs = array();
 for ( $i = 0; $i < 300; $i++ ) {

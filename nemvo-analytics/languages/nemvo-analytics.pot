@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T01:57:47+00:00\n"
-"Project-Id-Version: Nemvo Analytics 1.0.6\n"
+"POT-Creation-Date: 2026-12-29T12:47:22+00:00\n"
+"Project-Id-Version: Nemvo Analytics 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nemvo-analytics\n"
 "X-Domain: nemvo-analytics\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -253,7 +253,7 @@ msgstr ""
 msgid "Cap is reachable and accepts the keys."
 msgstr ""
 
-#: includes/class-collector.php:197
+#: includes/class-collector.php:210
 msgid "proof of work"
 msgstr ""
 
@@ -467,19 +467,26 @@ msgstr ""
 msgid "Those browsers send Global Privacy Control, which this site respects (Tracking › Respect Do Not Track and Global Privacy Control). Test in a Chrome, Edge or Safari private window, or turn that setting off."
 msgstr ""
 
-#: includes/class-geo.php:320
+#: includes/class-geo.php:217
+#: includes/class-report.php:148
+#: assets/js/dashboard.js:786
+#: assets/js/settings.js:87
+msgid "IP geolocation by DB-IP"
+msgstr ""
+
+#: includes/class-geo.php:337
 msgid "Unknown database edition."
 msgstr ""
 
-#: includes/class-geo.php:326
+#: includes/class-geo.php:343
 msgid "Could not create the upload directory for the IP databases."
 msgstr ""
 
-#: includes/class-geo.php:363
+#: includes/class-geo.php:380
 msgid "The downloaded IP database is not valid."
 msgstr ""
 
-#: includes/class-geo.php:366
+#: includes/class-geo.php:383
 msgid "Could not save the IP database."
 msgstr ""
 
@@ -735,23 +742,39 @@ msgstr ""
 msgid "Government"
 msgstr ""
 
+#: includes/class-privacy.php:247
+msgid "We use a self-hosted analytics tool to understand how our website is used. It does not use cookies, does not store your IP address, and does not follow you across websites. It normally keeps nothing on your device. Only if you opt out does your browser keep a note of that in its local storage, so you stay opted out."
+msgstr ""
+
 #: includes/class-privacy.php:248
-msgid "We use a self-hosted, privacy-friendly analytics tool to understand how our website is used. It does not use cookies, stores no identifier on your device, does not store your IP address, and does not create profiles across websites or over time. Only if you opt out does your browser keep a note of that in its local storage, so you stay opted out."
+msgid "To count visitors, a one-way hash of your IP address and browser type is made with a secret that changes regularly. The hash cannot be turned back into your IP address, and old secrets are deleted. While a secret is in use, the same browser on the same network gets the same hash, so we can see which page views belong to one visit. The statistics hold no name and no email address, but they are not fully anonymous: the approximate location and the network of a visit can point to a company or, rarely, to a person."
 msgstr ""
 
 #: includes/class-privacy.php:249
-msgid "To count unique visitors, a one-way hash of your IP address and browser user agent is combined with a secret that changes regularly; old secrets are deleted, so the hash cannot be linked back to you. We record the pages you visit, how long they are in view and how far you scroll, the referring website or campaign, your approximate location, your device, browser and operating system type, and the kind of network you visit from: for example a home connection, a mobile network, or the network of a company or organisation, whose name we may record. To tell people from automated traffic, your browser may solve a small computational puzzle in the background."
+msgid "We record the pages you visit, how long they are in view and how far you scroll, the referring website or campaign, your approximate location, the type of your device, browser and operating system, and the kind of network you visit from: for example a home connection, a mobile network, or the network of a company or organisation, whose name we may record. Your browser also tells us the width of your screen, your language and time zone, whether it has a touch screen and whether it shows signs of being automated. To tell people from automated traffic, your browser may solve a small puzzle in the background."
 msgstr ""
 
 #: includes/class-privacy.php:250
-msgid "The data is stored on our own servers, is never shared with third parties and is deleted automatically after a limited period. Browsers that send a Do Not Track or Global Privacy Control signal are not tracked."
+msgid "To find the network, our server looks your IP address up in DNS. The DNS servers it asks see that address."
+msgstr ""
+
+#: includes/class-privacy.php:251
+msgid "The data is stored on our own servers, is not shared with third parties and is deleted automatically after a limited period."
 msgstr ""
 
 #: includes/class-privacy.php:252
-msgid "Suggested text for your privacy policy. Adjust it to your configuration. The [nemvo_analytics_optout] shortcode adds an opt-out checkbox."
+msgid "Browsers that send a Do Not Track or Global Privacy Control signal are not counted."
 msgstr ""
 
-#: includes/class-privacy.php:253
+#: includes/class-privacy.php:256
+msgid "Suggested text for your privacy policy. It follows your settings (Do Not Track, reverse DNS lookup); adjust it to the rest of your configuration, such as how long data is kept. The [nemvo_analytics_optout] shortcode adds an opt-out checkbox."
+msgstr ""
+
+#: includes/class-privacy.php:259
+msgid "With \"Record every page request on the server\" on, the server counts a page before the browser can say it has opted out. The script then asks the server to drop that page request again, which needs JavaScript. A browser without JavaScript cannot opt out this way."
+msgstr ""
+
+#: includes/class-privacy.php:262
 msgid "Suggested text:"
 msgstr ""
 
@@ -832,12 +855,6 @@ msgstr ""
 #: includes/class-report.php:142
 #, php-format
 msgid "Analytics for %1$s – %2$s"
-msgstr ""
-
-#: includes/class-report.php:148
-#: assets/js/dashboard.js:786
-#: assets/js/settings.js:87
-msgid "IP geolocation by DB-IP"
 msgstr ""
 
 #: includes/class-rest-stats.php:56

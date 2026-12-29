@@ -244,12 +244,21 @@ class Privacy {
 	 * @return string
 	 */
 	public static function policy_text() {
-		$paragraphs = array(
-			__( 'We use a self-hosted, privacy-friendly analytics tool to understand how our website is used. It does not use cookies, stores no identifier on your device, does not store your IP address, and does not create profiles across websites or over time. Only if you opt out does your browser keep a note of that in its local storage, so you stay opted out.', 'nemvo-analytics' ),
-			__( 'To count unique visitors, a one-way hash of your IP address and browser user agent is combined with a secret that changes regularly; old secrets are deleted, so the hash cannot be linked back to you. We record the pages you visit, how long they are in view and how far you scroll, the referring website or campaign, your approximate location, your device, browser and operating system type, and the kind of network you visit from: for example a home connection, a mobile network, or the network of a company or organisation, whose name we may record. To tell people from automated traffic, your browser may solve a small computational puzzle in the background.', 'nemvo-analytics' ),
-			__( 'The data is stored on our own servers, is never shared with third parties and is deleted automatically after a limited period. Browsers that send a Do Not Track or Global Privacy Control signal are not tracked.', 'nemvo-analytics' ),
+		$first = __( 'We use a self-hosted analytics tool to understand how our website is used. It does not use cookies, does not store your IP address, and does not follow you across websites. It normally keeps nothing on your device. Only if you opt out does your browser keep a note of that in its local storage, so you stay opted out.', 'nemvo-analytics' );
+		$code  = __( 'To count visitors, a one-way hash of your IP address and browser type is made with a secret that changes regularly. The hash cannot be turned back into your IP address, and old secrets are deleted. While a secret is in use, the same browser on the same network gets the same hash, so we can see which page views belong to one visit. The statistics hold no name and no email address, but they are not fully anonymous: the approximate location and the network of a visit can point to a company or, rarely, to a person.', 'nemvo-analytics' );
+		$what  = __( 'We record the pages you visit, how long they are in view and how far you scroll, the referring website or campaign, your approximate location, the type of your device, browser and operating system, and the kind of network you visit from: for example a home connection, a mobile network, or the network of a company or organisation, whose name we may record. Your browser also tells us the width of your screen, your language and time zone, whether it has a touch screen and whether it shows signs of being automated. To tell people from automated traffic, your browser may solve a small puzzle in the background.', 'nemvo-analytics' );
+		$rdns  = Settings::get( 'rdns_lookup' ) ? ' ' . __( 'To find the network, our server looks your IP address up in DNS. The DNS servers it asks see that address.', 'nemvo-analytics' ) : '';
+		$kept  = __( 'The data is stored on our own servers, is not shared with third parties and is deleted automatically after a limited period.', 'nemvo-analytics' );
+		$dnt   = Settings::get( 'respect_dnt' ) ? ' ' . __( 'Browsers that send a Do Not Track or Global Privacy Control signal are not counted.', 'nemvo-analytics' ) : '';
+
+		$paragraphs = array( $first, $code, $what . $rdns, $kept . $dnt );
+		$notes      = array(
+			__( 'Suggested text for your privacy policy. It follows your settings (Do Not Track, reverse DNS lookup); adjust it to the rest of your configuration, such as how long data is kept. The [nemvo_analytics_optout] shortcode adds an opt-out checkbox.', 'nemvo-analytics' ),
 		);
-		return '<p class="privacy-policy-tutorial">' . esc_html__( 'Suggested text for your privacy policy. Adjust it to your configuration. The [nemvo_analytics_optout] shortcode adds an opt-out checkbox.', 'nemvo-analytics' ) . '</p>'
+		if ( Settings::get( 'server_hits' ) ) {
+			$notes[] = __( 'With "Record every page request on the server" on, the server counts a page before the browser can say it has opted out. The script then asks the server to drop that page request again, which needs JavaScript. A browser without JavaScript cannot opt out this way.', 'nemvo-analytics' );
+		}
+		return '<p class="privacy-policy-tutorial">' . esc_html( implode( ' ', $notes ) ) . '</p>'
 			. '<strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'nemvo-analytics' ) . ' </strong>'
 			. implode(
 				'',

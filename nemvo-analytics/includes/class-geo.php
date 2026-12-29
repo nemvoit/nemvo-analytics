@@ -203,6 +203,23 @@ class Geo {
 	}
 
 	/**
+	 * Answers the filter nemvo_analytics_geo_credit (1.0.7): the credit that the geolocation database in
+	 * use asks for, so another plugin that shows a visit's country, city or network can show it too.
+	 *
+	 * @param array $credit Whatever was there.
+	 * @return array text and url, or what was there when no credit is due.
+	 */
+	public static function filter_credit( $credit ) {
+		if ( ! self::dbip_in_use() ) {
+			return $credit;
+		}
+		return array(
+			'text' => __( 'IP geolocation by DB-IP', 'nemvo-analytics' ),
+			'url'  => 'https://db-ip.com',
+		);
+	}
+
+	/**
 	 * The database file in use for a kind: the configured path, else the
 	 * newest matching .mmdb in the storage directory (a City database is
 	 * preferred over a Country one).

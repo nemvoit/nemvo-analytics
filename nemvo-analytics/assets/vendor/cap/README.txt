@@ -30,6 +30,11 @@ Sources:
   pako_inflate.min.js
     https://github.com/nodeca/pako/tree/2.1.0 (dist/pako_inflate.min.js)
 
+Using another build of HashWX (GNU LGPL 3.0, section 4): hashwx.wasm is a file of its own and is not
+linked into the widget. Build the C source at the commit above with the WebAssembly steps of its README,
+and either replace hashwx.wasm in this folder or set window.CAP_CUSTOM_HASHWX_URL to your build before the
+widget loads.
+
 Cap's upstream repository has no NOTICE file.
 
 cap.min.js contains fallback URLs on cdn.jsdelivr.net for the WASM solvers and pako. They are

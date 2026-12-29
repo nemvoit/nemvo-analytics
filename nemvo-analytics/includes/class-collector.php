@@ -29,6 +29,13 @@ class Collector {
 	const MAX_BODY = 8192;
 
 	/**
+	 * How long after a page request the opted-out browser may have it dropped (seconds), and where the ids
+	 * wait while the queue still holds their hits.
+	 */
+	const FORGET_WINDOW    = 600;
+	const FORGET_TRANSIENT = 'nemvo_analytics_forget';
+
+	/**
 	 * The namespace of 1.0.0-1.0.2. Pages cached before an update (by the
 	 * site or by browsers) still send hits and Cap requests there, so every
 	 * route stays registered under it too.
@@ -112,6 +119,12 @@ class Collector {
 		if ( is_array( $data ) && 'x' === ( $data['t'] ?? '' ) ) {
 			$reason = in_array( $data['r'] ?? '', array( 'gpc', 'dnt', 'ignore', 'error' ), true ) ? $data['r'] : 'error';
 			Diagnostics::log( 'pv', 'ignored', 'client_' . $reason, array( 'path' => sanitize_text_field( self::field( $data, 'm' ) ) ) );
+			return $response;
+		}
+		// A browser with the opt-out note: drop the page request the server counted a moment ago (1.0.7).
+		if ( is_array( $data ) && 'f' === ( $data['t'] ?? '' ) ) {
+			$dropped = self::forget( self::field( $data, 'id' ) );
+			Diagnostics::log( 'pv', 'ignored', $dropped ? 'client_ignore' : 'payload' );
 			return $response;
 		}
 		$pv = is_array( $data ) && isset( $data['id'] ) && is_string( $data['id'] ) && preg_match( '/^[a-f0-9]{16}$/', $data['id'] ) ? $data['id'] : '';
@@ -276,6 +289,61 @@ class Collector {
 			'search'  => '' !== self::field( $ctx, 'sq' ) && Settings::get( 'track_search' ) ? self::lower( mb_substr( sanitize_text_field( self::field( $ctx, 'sq' ) ), 0, 100 ) ) : '',
 			'ref404'  => mb_substr( $ref404, 0, 255 ),
 		);
+	}
+
+	/**
+	 * Drops a pageview the server recorded for the browser that now says it has opted out. Only its own
+	 * (the same visitor hash) and only a fresh one. With the queue on, the hit may not be stored yet: its
+	 * id is noted for a few minutes and Processor::process() leaves it out.
+	 *
+	 * @param string $pv Pageview id the page was given.
+	 * @return bool Whether something was dropped or noted.
+	 */
+	public static function forget( $pv ) {
+		if ( ! preg_match( '/^[a-f0-9]{16}$/', (string) $pv ) ) {
+			return false;
+		}
+		$ua      = isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 512 ) : '';
+		$visitor = Privacy::visitor_hash( Privacy::client_ip(), $ua );
+		if ( ! Throttle::allow( 'hit', $visitor ) ) {
+			return false;
+		}
+		$db  = DB::conn();
+		$row = null;
+		if ( $db ) {
+			$t_p    = DB::table( 'pageviews' );
+			$t_s    = DB::table( 'sessions' );
+			$cutoff = gmdate( 'Y-m-d H:i:s', strtotime( current_time( 'mysql' ) ) - self::FORGET_WINDOW );
+			$row    = $db->get_row( $db->prepare( "SELECT id, session_id FROM `$t_p` WHERE pv = %s AND visitor = %s AND created_at >= %s", $pv, $visitor, $cutoff ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+			if ( $row ) {
+				$db->query( $db->prepare( 'DELETE FROM `' . DB::table( 'events' ) . '` WHERE pv = %s', $pv ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+				$db->query( $db->prepare( "DELETE FROM `$t_p` WHERE id = %d", $row->id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+				$db->query( $db->prepare( "DELETE FROM `$t_s` WHERE id = %d AND pageviews <= 1", $row->session_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+				$db->query( $db->prepare( "UPDATE `$t_s` SET pageviews = pageviews - 1 WHERE id = %d AND pageviews > 1", $row->session_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+			}
+		}
+		if ( ! $row && Queue::enabled() ) {
+			$noted        = array_filter(
+				(array) get_transient( self::FORGET_TRANSIENT ),
+				static function ( $until ) {
+					return (int) $until > time();
+				}
+			);
+			$noted[ $pv ] = time() + self::FORGET_WINDOW;
+			set_transient( self::FORGET_TRANSIENT, array_slice( $noted, -500, null, true ), self::FORGET_WINDOW );
+			return true;
+		}
+		return (bool) $row;
+	}
+
+	/**
+	 * Pageview ids that forget() noted while the queue held their hits.
+	 *
+	 * @return array<string,int> id => until (Unix time).
+	 */
+	public static function forgotten() {
+		$noted = Queue::enabled() ? get_transient( self::FORGET_TRANSIENT ) : array();
+		return is_array( $noted ) ? $noted : array();
 	}
 
 	/**

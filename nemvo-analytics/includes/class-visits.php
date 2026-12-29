@@ -41,6 +41,7 @@ class Visits {
 		add_filter( 'nemvo_analytics_current_visitor', array( __CLASS__, 'filter_current' ) );
 		add_filter( 'nemvo_analytics_find_visits', array( __CLASS__, 'filter_find' ), 10, 2 );
 		add_filter( 'nemvo_analytics_dashboard_url', array( __CLASS__, 'filter_url' ), 10, 2 );
+		add_filter( 'nemvo_analytics_geo_credit', array( Geo::class, 'filter_credit' ) );
 	}
 
 	/**

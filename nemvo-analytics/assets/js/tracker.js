@@ -38,6 +38,13 @@
 			localStorage.removeItem(OLD_IGNORE);
 		}
 		if (localStorage.getItem(IGNORE) === '1') {
+			// The server may have counted this page request already (it cannot see this note): have it dropped.
+			if (/^[a-f0-9]{16}$/.test(cfg.pv || '')) {
+				var drop = JSON.stringify({ t: 'f', id: cfg.pv });
+				if (!(n.sendBeacon && n.sendBeacon(cfg.endpoint, new Blob([drop], { type: 'text/plain' })))) {
+					fetch(cfg.endpoint, { method: 'POST', body: drop, keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+				}
+			}
 			stopped('ignore', location.pathname);
 			return;
 		}
@@ -287,7 +294,8 @@
 		var body = JSON.stringify({
 			t: 'pv',
 			id: id,
-			u: location.href,
+			// Never the part after #: it can hold what a page keeps private there.
+			u: location.href.split('#')[0],
 			r: referrer || '',
 			ti: d.title,
 			w: (w.screen && w.screen.width) || 0,

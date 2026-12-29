@@ -143,6 +143,8 @@ $visitor = apply_filters( 'nemvo_analytics_current_visitor', '' );
 // Store it with the time. Later, find the visits (one query for any number of references):
 $visits = apply_filters( 'nemvo_analytics_find_visits', array(), array( 7 => array( 'visitor' => $visitor, 'time' => $time ) ) );
 // $visits[7]: id, started, pages, country, region, city, company, network, org, automated, score, url.
+// Showing a visit's country, city or network elsewhere? Show the credit its database asks for (1.0.7):
+$credit = apply_filters( 'nemvo_analytics_geo_credit', array() ); // array( 'text' => …, 'url' => … ) or empty.
 // A link to the dashboard: a visit, a day or a range, traffic and filters.
 $url = apply_filters( 'nemvo_analytics_dashboard_url', '', array( 'day' => '2026-12-11', 'filters' => array( array( 'd' => 'company', 'v' => 'Example AB' ) ) ) );
 ```
@@ -211,6 +213,14 @@ tests/upgrade-test.sh dist/nemvo-analytics-1.0.2.zip dist/nemvo-analytics-1.0.5.
 `tools/minify-tracker.sh` regenerates the inline copy of the tracker; `build.sh` runs it. See [PUBLISHING.md](PUBLISHING.md) for releases and WordPress.org.
 
 ## Changelog
+
+### 1.0.7
+
+- `assets/js/tracker.js` sends the page address without its fragment (`location.href.split('#')[0]`). The opt-out links (`#nemvo-analytics-ignore`, `#nemvo-analytics-track`) are read in the browser as before.
+- Opt-out and server-side counting: the server cannot see the browser's opt-out note, so a page request was still counted. The tracker now posts `{t:'f', id:<the page's pageview id>}` when it stops for the note, and `Collector::forget()` drops that pageview (only the same visitor hash, only within `Collector::FORGET_WINDOW`, 10 minutes). With the queue on, the id waits in the transient `nemvo_analytics_forget` and `Processor::process()` leaves the hit out. A browser without JavaScript cannot opt out this way.
+- `Privacy::policy_text()` rewritten: what the browser reports, the visitor hash in plain words, the reverse DNS lookup when `rdns_lookup` is on, Do Not Track only when `respect_dnt` is on, and a note for the site owner about server-side counting.
+- New filter `nemvo_analytics_geo_credit` (`Geo::filter_credit()`): `array( 'text' => …, 'url' => … )` when a DB-IP Lite database is in use, for plugins that show a visit's place or network (see "Linking to a visit").
+- `assets/vendor/chart/LICENSE-d3-and-topojson.txt` (new) and the @kurkle/color text in `LICENSE-chart.js.txt`; `assets/vendor/cap/README.txt` says how to use another build of HashWX.
 
 ### 1.0.6
 

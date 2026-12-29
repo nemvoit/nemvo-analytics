@@ -4,7 +4,7 @@ Tags: analytics, statistics, privacy, bot detection, b2b
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -136,7 +136,7 @@ The plugin works without any external service, and contacts none until you set i
 All bundled in `assets/vendor/` (see `assets/vendor/README.txt`), so browsers load nothing from a CDN:
 
 * Chart.js 4.5.1, MIT, https://github.com/chartjs/Chart.js
-* chartjs-chart-geo 4.3.6, MIT, https://github.com/sgratzl/chartjs-chart-geo (includes parts of d3 and topojson-client, ISC)
+* chartjs-chart-geo 4.3.6, MIT, https://github.com/sgratzl/chartjs-chart-geo. It includes d3-array 3.2.4, d3-color 3.1.0, d3-geo 3.1.1, d3-interpolate 3.0.1, d3-scale-chromatic 3.1.0 and topojson-client 3.1.0 (ISC; their licence texts are in `assets/vendor/chart/LICENSE-d3-and-topojson.txt`)
 * chartjs-chart-matrix 3.1.0, MIT, https://github.com/kurkle/chartjs-chart-matrix
 * World map data from world-atlas 2.0.2 (ISC) and Natural Earth (public domain), simplified.
 * Cap widget 0.1.63 (`@cap.js/widget`, `cap.min.js`), Apache License 2.0. Readable source: [widget/src at commit 18a9750](https://github.com/tiagozip/cap/tree/18a975028e2de21acc9b3f99209439d3f09093e8/widget/src) of tiagozip/cap, the "widget@0.1.63" release.
@@ -157,6 +157,13 @@ The minified and WASM files are unmodified copies of the published npm packages.
 7. Settings with the setup checklist and Docker Compose instructions.
 
 == Changelog ==
+
+= 1.0.7 =
+* Privacy: the tracker no longer sends the part of a page address after the `#`. It was never stored, but pages that keep something private there no longer pass it on.
+* Privacy: a browser that has opted out is now also left out when "Record every page request on the server" is on: the script has the server drop the page request it had just counted.
+* The suggested privacy policy text says more exactly what is recorded, and follows the settings for Do Not Track and the reverse DNS lookup.
+* New: the filter `nemvo_analytics_geo_credit` gives other plugins the credit that the geolocation database in use asks for.
+* Licence texts added for the D3 and TopoJSON code inside the map plugin, and for @kurkle/color inside Chart.js.
 
 = 1.0.6 =
 * The admin menu is called Nemvo Analytics (was Analytics); the submenus are unchanged. Texts that name a menu say Nemvo Analytics › ….
@@ -201,6 +208,9 @@ The minified and WASM files are unmodified copies of the published npm packages.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Privacy fixes: no page address fragments are sent, and opting out also works with server-side counting. Clear your page cache after updating. Read the new suggested privacy policy text.
 
 = 1.0.6 =
 The admin menu is now called Nemvo Analytics. Nothing else changes.

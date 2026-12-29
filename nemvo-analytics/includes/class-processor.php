@@ -50,6 +50,21 @@ class Processor {
 		if ( ! $db || ! DB::maybe_install() || ! $hits ) {
 			return (bool) $db && ! $hits;
 		}
+		// Page requests an opted-out browser had dropped while the queue still held them (1.0.7).
+		$forgotten = Collector::forgotten();
+		if ( $forgotten ) {
+			$hits = array_values(
+				array_filter(
+					$hits,
+					static function ( $hit ) use ( $forgotten ) {
+						return ! isset( $hit['pv'], $forgotten[ $hit['pv'] ] );
+					}
+				)
+			);
+			if ( ! $hits ) {
+				return true;
+			}
+		}
 		$t_s     = DB::table( 'sessions' );
 		$t_p     = DB::table( 'pageviews' );
 		$t_e     = DB::table( 'events' );

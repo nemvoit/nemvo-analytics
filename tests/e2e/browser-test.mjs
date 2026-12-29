@@ -58,7 +58,12 @@ try {
 	await visitor.evaluateOnNewDocument(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
 	await visitor.setViewport({ width: 1280, height: 900 });
 	const marker = 'e2e-' + RUN;
-	await visitor.goto(`${BASE}/?utm_source=${marker}&utm_medium=email&utm_campaign=e2e`, { waitUntil: 'networkidle0' });
+	// 1.0.7: the part of the address after # is never sent.
+	const sent = [];
+	visitor.on('request', (r) => { if (r.method() === 'POST' && /\/v1\/e$/.test(r.url().split('?')[0])) { sent.push(r.postData() || ''); } });
+	await visitor.goto(`${BASE}/?utm_source=${marker}&utm_medium=email&utm_campaign=e2e#secret-${RUN}`, { waitUntil: 'networkidle0' });
+	const first = sent.map((b) => { try { return JSON.parse(b); } catch (e) { return {}; } }).find((b) => b.t === 'pv');
+	ok(first && /utm_campaign=e2e$/.test(first.u) && !sent.some((b) => b.includes('secret-')), `the pageview carries the address without its fragment (${first && first.u})`);
 	ok(await visitor.$('#nemvo-analytics-tracker-js-after'), 'tracker is printed on the page');
 	ok(await visitor.evaluate(() => typeof window.nemvoAnalyticsTrack === 'function' && window.nvaTrack === window.nemvoAnalyticsTrack), 'nemvoAnalyticsTrack and its old name nvaTrack are defined');
 	const attrs = await visitor.$eval('#nemvo-analytics-tracker-js-after', (s) => [s.getAttribute('data-no-optimize'), s.getAttribute('data-cfasync'), s.hasAttribute('nowprocket')]);
